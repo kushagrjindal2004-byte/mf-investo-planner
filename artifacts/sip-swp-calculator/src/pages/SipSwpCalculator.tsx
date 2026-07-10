@@ -228,19 +228,16 @@ export default function SipSwpCalculator() {
       `}</style>
 
       {/* Header */}
-      <div className="mb-6">
-        <div
-          className="mono"
-          style={{ fontSize: 11, letterSpacing: "0.18em", color: "#65A30D", marginBottom: 6 }}
-        >
-          PORTFOLIO LEDGER · {horizonYears}-YEAR HORIZON
-        </div>
+      <div className="mb-6" style={{ textAlign: "center" }}>
         <h1 className="serif" style={{ fontSize: 32, fontWeight: 600, color: "#1C2A1E" }}>
           SIP, Lumpsum &amp; SWP Planner
         </h1>
-        <p style={{ color: "#52645A", fontSize: 14, marginTop: 4 }}>
-          Mix lumpsum and SIP in the same investment, trigger withdrawals by a fixed date or once a corpus target is hit, and see the full portfolio path in one view.
-        </p>
+        <div
+          className="mono"
+          style={{ fontSize: 11, letterSpacing: "0.18em", color: "#65A30D", marginTop: 6 }}
+        >
+          PORTFOLIO LEDGER · {horizonYears}-YEAR HORIZON
+        </div>
       </div>
 
       {/* Hero card */}
