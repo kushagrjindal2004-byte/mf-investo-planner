@@ -229,7 +229,7 @@ export default function SipSwpCalculator() {
 
       {/* Header */}
       <div className="mb-6" style={{ textAlign: "center" }}>
-        <h1 className="serif" style={{ fontSize: 32, fontWeight: 600, color: "#1C2A1E" }}>
+        <h1 className="serif" style={{ fontSize: 36, fontWeight: 600, color: "#1C2A1E" }}>
           SIP, Lumpsum &amp; SWP Planner
         </h1>
         <div
@@ -380,7 +380,7 @@ export default function SipSwpCalculator() {
 
       {/* Asset cards */}
       <div className="flex items-center justify-between mb-3">
-        <div className="serif" style={{ fontSize: 15, color: "#1C2A1E" }}>
+        <div className="serif" style={{ fontSize: 22, color: "#1C2A1E" }}>
           Investments
         </div>
         <button
@@ -391,8 +391,8 @@ export default function SipSwpCalculator() {
             color: "#FFFFFF",
             border: "none",
             borderRadius: 8,
-            padding: "7px 12px",
-            fontSize: 13,
+            padding: "10px 16px",
+            fontSize: 15,
             fontWeight: 600,
             cursor: "pointer",
           }}
