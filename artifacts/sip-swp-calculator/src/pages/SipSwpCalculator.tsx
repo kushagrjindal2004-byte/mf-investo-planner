@@ -229,7 +229,7 @@ export default function SipSwpCalculator() {
 
       {/* Header */}
       <div className="mb-6" style={{ textAlign: "center" }}>
-        <h1 className="serif" style={{ fontSize: 36, fontWeight: 600, color: "#1C2A1E" }}>
+        <h1 className="serif" style={{ fontSize: 42, fontWeight: 600, color: "#1C2A1E" }}>
           SIP, Lumpsum &amp; SWP Planner
         </h1>
         <div
