@@ -173,8 +173,8 @@ export default function SipSwpCalculator() {
     for (let y = 1; y <= horizonYears; y++) {
       let invIn = 0, wOut = 0;
       results.forEach(({ r }) => {
-        invIn += (r.investedCum[y * 12] || r.investedCum[r.investedCum.length - 1]) - (r.investedCum[(y - 1) * 12] || 0);
-        wOut  += (r.withdrawnCum[y * 12] || r.withdrawnCum[r.withdrawnCum.length - 1]) - (r.withdrawnCum[(y - 1) * 12] || 0);
+        invIn += (r.investedCum[y * 12] ?? r.investedCum[r.investedCum.length - 1]) - (r.investedCum[(y - 1) * 12] ?? 0);
+        wOut  += (r.withdrawnCum[y * 12] ?? r.withdrawnCum[r.withdrawnCum.length - 1]) - (r.withdrawnCum[(y - 1) * 12] ?? 0);
       });
       rows.push({ year: y, Invested: Math.round(invIn), Withdrawn: Math.round(wOut), Net: Math.round(invIn - wOut) });
     }
