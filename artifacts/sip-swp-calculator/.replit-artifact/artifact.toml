@@ -1,0 +1,27 @@
+kind = "web"
+previewPath = "/"
+title = "SIP & SWP Planner"
+version = "1.0.0"
+id = "artifacts/sip-swp-calculator"
+router = "path"
+
+[[services]]
+name = "web"
+paths = [ "/" ]
+localPort = 22532
+
+[services.development]
+run = "pnpm --filter @workspace/sip-swp-calculator run dev"
+
+[services.production]
+build = [ "pnpm", "--filter", "@workspace/sip-swp-calculator", "run", "build" ]
+serve = "static"
+publicDir = "artifacts/sip-swp-calculator/dist/public"
+
+[[services.production.rewrites]]
+from = "/*"
+to = "/index.html"
+
+[services.env]
+PORT = "22532"
+BASE_PATH = "/"
