@@ -591,7 +591,7 @@ export default function SipSwpCalculator() {
                   onChange={(e) => update(a.id, { stepUpEnabled: e.target.checked })}
                   style={{ accentColor: "#65A30D" }}
                 />
-                Step-up SIP (increase monthly amount every year)
+                Add Step-up
               </label>
 
               {/* Step-up settings */}
