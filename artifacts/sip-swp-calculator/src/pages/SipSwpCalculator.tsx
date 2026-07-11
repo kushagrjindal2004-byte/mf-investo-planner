@@ -141,9 +141,9 @@ function NumberInput({ value, onChange, step = 1 }: { value: number; onChange: (
 
 export default function SipSwpCalculator() {
   const [assets, setAssets] = useState<AssetConfig[]>([
-    { ...newAsset(), id: 1, name: "Equity Growth SIP",       risk: "high",     ret: 13, lumpsum: 200000, monthly: 15000, tenure: 15, startDelay: 0, swpEnabled: false },
-    { ...newAsset(), id: 2, name: "Retirement Corpus",        risk: "moderate", ret: 10, lumpsum: 0,      monthly: 8000,  tenure: 20, startDelay: 0, swpEnabled: true, swpTriggerType: "time",   swpMonthly: 25000, swpUntilDepleted: false, swpYears: 10 },
-    { ...newAsset(), id: 3, name: "Debt Fund (target-based SWP)", risk: "low", ret: 7,  lumpsum: 500000, monthly: 0,     tenure: 1,  startDelay: 0, swpEnabled: true, swpTriggerType: "corpus", swpTriggerCorpus: 900000, swpMonthly: 8000, swpUntilDepleted: true },
+    { ...newAsset(), id: 1, name: "Equity Growth SIP",             risk: "high" },
+    { ...newAsset(), id: 2, name: "Retirement Corpus",             risk: "moderate" },
+    { ...newAsset(), id: 3, name: "Debt Fund (target-based SWP)",  risk: "low" },
   ]);
 
   const update = (id: number, patch: Partial<AssetConfig>) =>
@@ -196,7 +196,11 @@ export default function SipSwpCalculator() {
   const totals = useMemo(() => {
     let invested = 0, value = 0, withdrawn = 0;
     results.forEach(({ r }) => { invested += r.invested; withdrawn += r.withdrawn; value += r.finalValue; });
-    return { invested, value: value + withdrawn, gain: value + withdrawn - invested, withdrawn };
+    const netValue = value + withdrawn;
+    const gain = netValue - invested;
+    const investedPct = netValue > 0 ? (invested / netValue) * 100 : 0;
+    const gainPct = netValue > 0 ? (gain / netValue) * 100 : 0;
+    return { invested, value: netValue, gain, withdrawn, investedPct, gainPct };
   }, [results]);
 
   const tooltipStyle: React.CSSProperties = {
@@ -249,11 +253,61 @@ export default function SipSwpCalculator() {
         }}
         className="p-6 mb-6"
       >
-        <div style={{ fontSize: 11, color: "#65A30D", letterSpacing: "0.1em", marginBottom: 6 }}>
-          NET RETIREMENT CORPUS · AT YEAR {horizonYears}
-        </div>
-        <div className="mono" style={{ fontSize: 40, fontWeight: 600, color: "#1C2A1E" }}>
-          {inrShort(totals.value)}
+        <div className="flex flex-wrap items-center justify-between gap-6">
+          <div>
+            <div style={{ fontSize: 11, color: "#65A30D", letterSpacing: "0.1em", marginBottom: 6 }}>
+              NET RETIREMENT CORPUS · AT YEAR {horizonYears}
+            </div>
+            <div className="mono" style={{ fontSize: 40, fontWeight: 600, color: "#1C2A1E" }}>
+              {inrShort(totals.value)}
+            </div>
+          </div>
+
+          {/* Invested vs. gain stacked bar */}
+          <div style={{ minWidth: 220, flex: "0 1 260px" }}>
+            <div
+              style={{
+                display: "flex",
+                height: 14,
+                borderRadius: 8,
+                overflow: "hidden",
+                background: "#DCFCE7",
+              }}
+            >
+              <div style={{ width: `${totals.investedPct}%`, background: "#65A30D" }} />
+              <div style={{ width: `${totals.gainPct}%`, background: "#16A34A" }} />
+            </div>
+            <div className="flex justify-between mt-2" style={{ fontSize: 11.5 }}>
+              <span style={{ color: "#52645A" }}>
+                <span
+                  style={{
+                    display: "inline-block",
+                    width: 8,
+                    height: 8,
+                    borderRadius: 2,
+                    background: "#65A30D",
+                    marginRight: 5,
+                  }}
+                />
+                Invested {totals.investedPct.toFixed(0)}% ·{" "}
+                <span className="mono" style={{ color: "#1C2A1E" }}>{inrShort(totals.invested)}</span>
+              </span>
+              <span style={{ color: "#52645A" }}>
+                <span
+                  style={{
+                    display: "inline-block",
+                    width: 8,
+                    height: 8,
+                    borderRadius: 2,
+                    background: "#16A34A",
+                    marginRight: 5,
+                  }}
+                />
+                Gain {totals.gainPct.toFixed(0)}% ·{" "}
+                <span className="mono" style={{ color: "#1C2A1E" }}>{inrShort(totals.gain)}</span>
+              </span>
+            </div>
+          </div>
         </div>
         <div className="flex flex-wrap gap-x-6 gap-y-1 mt-3" style={{ fontSize: 13 }}>
           <span style={{ color: "#52645A" }}>
