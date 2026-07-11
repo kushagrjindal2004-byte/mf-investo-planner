@@ -28,6 +28,9 @@ const newAsset = () => ({
   monthly: 0,
   startDelay: 0,
   tenure: 0,
+  stepUpEnabled: false,
+  stepUpPct: 10,
+  stepUpDelay: 0,
   swpEnabled: false,
   swpTriggerType: "time" as "time" | "corpus",
   swpTriggerCorpus: 0,
@@ -69,6 +72,13 @@ function inrShort(n: number) {
 
 type AssetConfig = ReturnType<typeof newAsset>;
 
+function stepUpMonthly(a: AssetConfig, monthsSinceStart: number) {
+  if (!a.stepUpEnabled || a.stepUpPct <= 0) return a.monthly;
+  const yearsElapsed = Math.floor((monthsSinceStart - 1) / 12);
+  const stepsApplied = Math.max(0, yearsElapsed - a.stepUpDelay);
+  return a.monthly * Math.pow(1 + a.stepUpPct / 100, stepsApplied);
+}
+
 function simulateAsset(a: AssetConfig, horizonMonths: number) {
   const r = Math.pow(1 + a.ret / 100, 1 / 12) - 1;
   const start = a.startDelay * 12;
@@ -80,7 +90,7 @@ function simulateAsset(a: AssetConfig, horizonMonths: number) {
 
   for (let m = 1; m <= horizonMonths; m++) {
     if (!triggered) {
-      const c = (m === start + 1 ? a.lumpsum : 0) + (a.monthly > 0 && m > start && m <= accEnd ? a.monthly : 0);
+      const c = (m === start + 1 ? a.lumpsum : 0) + (a.monthly > 0 && m > start && m <= accEnd ? stepUpMonthly(a, m - start) : 0);
       corpus = (corpus + c) * (1 + r);
       invested += c;
     } else if (!depleted && (a.swpUntilDepleted || m <= (triggerMonth ?? 0) + a.swpYears * 12)) {
@@ -569,6 +579,35 @@ export default function SipSwpCalculator() {
                   <NumberInput value={a.ret} onChange={(v) => update(a.id, { ret: v })} step={0.5} />
                 </Field>
               </div>
+
+              {/* Step-up SIP toggle */}
+              <label
+                className="flex items-center gap-2 mb-2"
+                style={{ fontSize: 12, color: "#52645A", cursor: "pointer" }}
+              >
+                <input
+                  type="checkbox"
+                  checked={a.stepUpEnabled}
+                  onChange={(e) => update(a.id, { stepUpEnabled: e.target.checked })}
+                  style={{ accentColor: "#65A30D" }}
+                />
+                Step-up SIP (increase monthly amount every year)
+              </label>
+
+              {/* Step-up settings */}
+              {a.stepUpEnabled && (
+                <div
+                  className="grid grid-cols-2 gap-3 p-3 mb-3"
+                  style={{ background: "#F0FDF4", borderRadius: 8, border: "1px solid #BBF7D0" }}
+                >
+                  <Field label="Step-up (% per year)">
+                    <NumberInput value={a.stepUpPct} onChange={(v) => update(a.id, { stepUpPct: v })} step={1} />
+                  </Field>
+                  <Field label="Delay before step-up (years)">
+                    <NumberInput value={a.stepUpDelay} onChange={(v) => update(a.id, { stepUpDelay: v })} />
+                  </Field>
+                </div>
+              )}
 
               {/* SWP toggle */}
               <label
