@@ -23,17 +23,17 @@ const newAsset = () => ({
   id: uid++,
   name: "New Investment",
   risk: "moderate",
-  ret: RISK_PRESETS.moderate.ret,
+  ret: 0,
   lumpsum: 0,
-  monthly: 10000,
+  monthly: 0,
   startDelay: 0,
-  tenure: 10,
+  tenure: 0,
   swpEnabled: false,
   swpTriggerType: "time" as "time" | "corpus",
-  swpTriggerCorpus: 2000000,
-  swpMonthly: 15000,
+  swpTriggerCorpus: 0,
+  swpMonthly: 0,
   swpUntilDepleted: true,
-  swpYears: 10,
+  swpYears: 0,
 });
 
 function inr(n: number) {
