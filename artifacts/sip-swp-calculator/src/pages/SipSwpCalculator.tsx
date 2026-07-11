@@ -620,7 +620,7 @@ export default function SipSwpCalculator() {
                   onChange={(e) => update(a.id, { swpEnabled: e.target.checked })}
                   style={{ accentColor: "#65A30D" }}
                 />
-                Withdraw monthly (SWP) once a condition is met
+                SWP (conditional)
               </label>
 
               {/* SWP settings */}
