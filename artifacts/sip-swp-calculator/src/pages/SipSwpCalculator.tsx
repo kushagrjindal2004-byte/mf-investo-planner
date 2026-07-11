@@ -301,7 +301,7 @@ export default function SipSwpCalculator() {
         <div className="flex flex-wrap items-center justify-between gap-6">
           <div>
             <div style={{ fontSize: 11, color: "#65A30D", letterSpacing: "0.1em", marginBottom: 6 }}>
-              NET RETIREMENT CORPUS · AT YEAR {horizonYears}
+              NET INVESTMENT VALUE · AT YEAR {horizonYears}
             </div>
             <div className="mono" style={{ fontSize: 40, fontWeight: 600, color: "#1C2A1E" }}>
               {inrShort(totals.value)}
@@ -309,7 +309,7 @@ export default function SipSwpCalculator() {
           </div>
 
           {/* Invested vs. gain stacked bar */}
-          <div style={{ minWidth: 220, flex: "0 1 260px" }}>
+          <div style={{ minWidth: 300, flex: "0 1 340px" }}>
             <div
               style={{
                 display: "flex",
@@ -323,7 +323,7 @@ export default function SipSwpCalculator() {
               <div style={{ width: `${totals.gainPct}%`, background: "#16A34A" }} />
             </div>
             <div className="flex justify-between mt-2" style={{ fontSize: 11.5 }}>
-              <span style={{ color: "#52645A" }}>
+              <span style={{ color: "#52645A", whiteSpace: "nowrap" }}>
                 <span
                   style={{
                     display: "inline-block",
@@ -337,7 +337,7 @@ export default function SipSwpCalculator() {
                 Invested {totals.investedPct.toFixed(0)}% ·{" "}
                 <span className="mono" style={{ color: "#1C2A1E" }}>{inrShort(totals.invested)}</span>
               </span>
-              <span style={{ color: "#52645A" }}>
+              <span style={{ color: "#52645A", whiteSpace: "nowrap" }}>
                 <span
                   style={{
                     display: "inline-block",
