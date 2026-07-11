@@ -1,4 +1,4 @@
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import {
   AreaChart, Area, XAxis, YAxis, CartesianGrid, Tooltip, Legend, ResponsiveContainer,
   PieChart, Pie, Cell, BarChart, Bar,
@@ -35,6 +35,25 @@ const newAsset = () => ({
   swpUntilDepleted: true,
   swpYears: 0,
 });
+
+function formatIndian(n: number): string {
+  if (!Number.isFinite(n)) return "";
+  if (n === 0) return "0";
+  const sign = n < 0 ? "-" : "";
+  const [intStr, decStr] = Math.abs(n).toString().split(".");
+  let formattedInt = intStr;
+  if (intStr.length > 3) {
+    const lastThree = intStr.slice(-3);
+    const other = intStr.slice(0, -3).replace(/\B(?=(\d{2})+(?!\d))/g, ",");
+    formattedInt = `${other},${lastThree}`;
+  }
+  return sign + formattedInt + (decStr !== undefined ? `.${decStr}` : "");
+}
+
+function parseIndian(s: string): number {
+  const n = parseFloat(s.replace(/,/g, ""));
+  return Number.isFinite(n) ? n : 0;
+}
 
 function inr(n: number) {
   return "₹" + Math.round(n || 0).toLocaleString("en-IN");
@@ -125,13 +144,39 @@ function Field({ label, children }: { label: string; children: React.ReactNode }
   );
 }
 
-function NumberInput({ value, onChange, step = 1 }: { value: number; onChange: (v: number) => void; step?: number }) {
+function NumberInput({ value, onChange }: { value: number; onChange: (v: number) => void; step?: number }) {
+  const [text, setText] = useState(() => formatIndian(value));
+  const focusedRef = useRef(false);
+
+  useEffect(() => {
+    if (!focusedRef.current) setText(formatIndian(value));
+  }, [value]);
+
+  const handleChange = (e: React.ChangeEvent<HTMLInputElement>) => {
+    let cleaned = e.target.value.replace(/[^0-9.]/g, "");
+    const dot = cleaned.indexOf(".");
+    if (dot !== -1) cleaned = cleaned.slice(0, dot + 1) + cleaned.slice(dot + 1).replace(/\./g, "");
+
+    const [intPart, decPart] = cleaned.split(".");
+    const formattedInt = intPart ? formatIndian(parseFloat(intPart)) : (cleaned.startsWith(".") ? "0" : "");
+    setText(decPart !== undefined ? `${formattedInt}.${decPart}` : formattedInt);
+    onChange(parseIndian(cleaned));
+  };
+
   return (
     <input
-      type="number"
-      value={value}
-      step={step}
-      onChange={(e) => onChange(parseFloat(e.target.value) || 0)}
+      type="text"
+      inputMode="decimal"
+      value={text}
+      onFocus={(e) => {
+        focusedRef.current = true;
+        e.target.select();
+      }}
+      onBlur={() => {
+        focusedRef.current = false;
+        setText(formatIndian(value));
+      }}
+      onChange={handleChange}
       style={inputStyle}
     />
   );
