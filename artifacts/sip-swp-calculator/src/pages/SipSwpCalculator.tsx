@@ -409,107 +409,6 @@ export default function SipSwpCalculator() {
         </button>
       </div>
 
-      {/* Charts row */}
-      <div className="grid grid-cols-1 lg:grid-cols-3 gap-4 mb-8">
-        {/* Area chart */}
-        <div
-          style={{ background: "#FFFFFF", border: "1px solid #D1FAE5", borderRadius: 10 }}
-          className="p-4 lg:col-span-2"
-        >
-          <div className="serif" style={{ fontSize: 15, color: "#1C2A1E", marginBottom: 12 }}>
-            Combined corpus over time
-          </div>
-          <div style={{ width: "100%", height: 260 }}>
-            <ResponsiveContainer>
-              <AreaChart data={growthData} margin={{ top: 5, right: 10, left: 0, bottom: 0 }}>
-                <CartesianGrid strokeDasharray="3 3" stroke="#DCFCE7" />
-                <XAxis dataKey="year" tick={{ fill: "#52645A", fontSize: 12 }} />
-                <YAxis tick={{ fill: "#52645A", fontSize: 11 }} tickFormatter={inrShort} width={65} />
-                <Tooltip
-                  formatter={(v) => inr(v as number)}
-                  contentStyle={tooltipStyle}
-                  labelFormatter={(y) => `Year ${y}`}
-                />
-                <Legend wrapperStyle={{ fontSize: 11, color: "#52645A" }} />
-                {results.map(({ a }, i) => (
-                  <Area
-                    key={a.id}
-                    type="monotone"
-                    dataKey={a.name || String(a.id)}
-                    stackId="1"
-                    stroke={PALETTE[i % PALETTE.length]}
-                    fill={PALETTE[i % PALETTE.length]}
-                    fillOpacity={0.18}
-                  />
-                ))}
-              </AreaChart>
-            </ResponsiveContainer>
-          </div>
-        </div>
-
-        {/* Pie chart */}
-        <div
-          style={{ background: "#FFFFFF", border: "1px solid #D1FAE5", borderRadius: 10 }}
-          className="p-4"
-        >
-          <div className="serif" style={{ fontSize: 15, color: "#1C2A1E", marginBottom: 12 }}>
-            Capital by risk tier
-          </div>
-          <div style={{ width: "100%", height: 260 }}>
-            <ResponsiveContainer>
-              <PieChart>
-                <Pie
-                  data={allocationData}
-                  dataKey="value"
-                  nameKey="name"
-                  cx="50%"
-                  cy="50%"
-                  innerRadius={50}
-                  outerRadius={85}
-                  paddingAngle={2}
-                >
-                  {allocationData.map((d, i) => (
-                    <Cell key={i} fill={d.color} />
-                  ))}
-                </Pie>
-                <Tooltip
-                  formatter={(v) => inr(v as number)}
-                  contentStyle={tooltipStyle}
-                />
-                <Legend wrapperStyle={{ fontSize: 10.5, color: "#52645A" }} />
-              </PieChart>
-            </ResponsiveContainer>
-          </div>
-        </div>
-      </div>
-
-      {/* Bar chart */}
-      <div
-        style={{ background: "#FFFFFF", border: "1px solid #D1FAE5", borderRadius: 10 }}
-        className="p-4 mb-8"
-      >
-        <div className="serif" style={{ fontSize: 15, color: "#1C2A1E", marginBottom: 12 }}>
-          Net savings — yearly inflow vs. SWP outflow
-        </div>
-        <div style={{ width: "100%", height: 220 }}>
-          <ResponsiveContainer>
-            <BarChart data={cashFlowData} margin={{ top: 5, right: 10, left: 0, bottom: 0 }}>
-              <CartesianGrid strokeDasharray="3 3" stroke="#DCFCE7" />
-              <XAxis dataKey="year" tick={{ fill: "#52645A", fontSize: 12 }} />
-              <YAxis tick={{ fill: "#52645A", fontSize: 11 }} tickFormatter={inrShort} width={65} />
-              <Tooltip
-                formatter={(v) => inr(v as number)}
-                contentStyle={tooltipStyle}
-                labelFormatter={(y) => `Year ${y}`}
-              />
-              <Legend wrapperStyle={{ fontSize: 11, color: "#52645A" }} />
-              <Bar dataKey="Invested"  fill="#16A34A" radius={[3, 3, 0, 0]} />
-              <Bar dataKey="Withdrawn" fill="#DC2626" radius={[3, 3, 0, 0]} />
-            </BarChart>
-          </ResponsiveContainer>
-        </div>
-      </div>
-
       {/* Asset cards */}
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">
         {results.map(({ a, r }, i) => {
@@ -763,6 +662,107 @@ export default function SipSwpCalculator() {
             </div>
           );
         })}
+      </div>
+
+      {/* Charts row */}
+      <div className="grid grid-cols-1 lg:grid-cols-3 gap-4 mb-8 mt-8">
+        {/* Area chart */}
+        <div
+          style={{ background: "#FFFFFF", border: "1px solid #D1FAE5", borderRadius: 10 }}
+          className="p-4 lg:col-span-2"
+        >
+          <div className="serif" style={{ fontSize: 15, color: "#1C2A1E", marginBottom: 12 }}>
+            Combined corpus over time
+          </div>
+          <div style={{ width: "100%", height: 260 }}>
+            <ResponsiveContainer>
+              <AreaChart data={growthData} margin={{ top: 5, right: 10, left: 0, bottom: 0 }}>
+                <CartesianGrid strokeDasharray="3 3" stroke="#DCFCE7" />
+                <XAxis dataKey="year" tick={{ fill: "#52645A", fontSize: 12 }} />
+                <YAxis tick={{ fill: "#52645A", fontSize: 11 }} tickFormatter={inrShort} width={65} />
+                <Tooltip
+                  formatter={(v) => inr(v as number)}
+                  contentStyle={tooltipStyle}
+                  labelFormatter={(y) => `Year ${y}`}
+                />
+                <Legend wrapperStyle={{ fontSize: 11, color: "#52645A" }} />
+                {results.map(({ a }, i) => (
+                  <Area
+                    key={a.id}
+                    type="monotone"
+                    dataKey={a.name || String(a.id)}
+                    stackId="1"
+                    stroke={PALETTE[i % PALETTE.length]}
+                    fill={PALETTE[i % PALETTE.length]}
+                    fillOpacity={0.18}
+                  />
+                ))}
+              </AreaChart>
+            </ResponsiveContainer>
+          </div>
+        </div>
+
+        {/* Pie chart */}
+        <div
+          style={{ background: "#FFFFFF", border: "1px solid #D1FAE5", borderRadius: 10 }}
+          className="p-4"
+        >
+          <div className="serif" style={{ fontSize: 15, color: "#1C2A1E", marginBottom: 12 }}>
+            Capital by risk tier
+          </div>
+          <div style={{ width: "100%", height: 260 }}>
+            <ResponsiveContainer>
+              <PieChart>
+                <Pie
+                  data={allocationData}
+                  dataKey="value"
+                  nameKey="name"
+                  cx="50%"
+                  cy="50%"
+                  innerRadius={50}
+                  outerRadius={85}
+                  paddingAngle={2}
+                >
+                  {allocationData.map((d, i) => (
+                    <Cell key={i} fill={d.color} />
+                  ))}
+                </Pie>
+                <Tooltip
+                  formatter={(v) => inr(v as number)}
+                  contentStyle={tooltipStyle}
+                />
+                <Legend wrapperStyle={{ fontSize: 10.5, color: "#52645A" }} />
+              </PieChart>
+            </ResponsiveContainer>
+          </div>
+        </div>
+      </div>
+
+      {/* Bar chart */}
+      <div
+        style={{ background: "#FFFFFF", border: "1px solid #D1FAE5", borderRadius: 10 }}
+        className="p-4 mb-8"
+      >
+        <div className="serif" style={{ fontSize: 15, color: "#1C2A1E", marginBottom: 12 }}>
+          Net savings — yearly inflow vs. SWP outflow
+        </div>
+        <div style={{ width: "100%", height: 220 }}>
+          <ResponsiveContainer>
+            <BarChart data={cashFlowData} margin={{ top: 5, right: 10, left: 0, bottom: 0 }}>
+              <CartesianGrid strokeDasharray="3 3" stroke="#DCFCE7" />
+              <XAxis dataKey="year" tick={{ fill: "#52645A", fontSize: 12 }} />
+              <YAxis tick={{ fill: "#52645A", fontSize: 11 }} tickFormatter={inrShort} width={65} />
+              <Tooltip
+                formatter={(v) => inr(v as number)}
+                contentStyle={tooltipStyle}
+                labelFormatter={(y) => `Year ${y}`}
+              />
+              <Legend wrapperStyle={{ fontSize: 11, color: "#52645A" }} />
+              <Bar dataKey="Invested"  fill="#16A34A" radius={[3, 3, 0, 0]} />
+              <Bar dataKey="Withdrawn" fill="#DC2626" radius={[3, 3, 0, 0]} />
+            </BarChart>
+          </ResponsiveContainer>
+        </div>
       </div>
 
       <p style={{ fontSize: 11, color: "#9CA3AF", marginTop: 20 }}>
