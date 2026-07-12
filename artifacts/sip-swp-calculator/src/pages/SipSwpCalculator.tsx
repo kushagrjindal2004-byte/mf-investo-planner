@@ -3,7 +3,7 @@ import {
   AreaChart, Area, XAxis, YAxis, CartesianGrid, Tooltip, Legend, ResponsiveContainer,
   PieChart, Pie, Cell, BarChart, Bar,
 } from "recharts";
-import { Plus, Trash2, AlertTriangle } from "lucide-react";
+import { Plus, Trash2, AlertTriangle, Sparkles } from "lucide-react";
 
 // ─── Presets & Palette ────────────────────────────────────────────────────────
 
@@ -386,6 +386,29 @@ export default function SipSwpCalculator() {
         </div>
       </div>
 
+      {/* Add investment */}
+      <div className="flex items-center justify-between mb-4">
+        <div className="serif" style={{ fontSize: 22, color: "#1C2A1E" }}>
+          Investments
+        </div>
+        <button
+          onClick={add}
+          className="flex items-center gap-1.5"
+          style={{
+            background: "#65A30D",
+            color: "#FFFFFF",
+            border: "none",
+            borderRadius: 8,
+            padding: "10px 16px",
+            fontSize: 15,
+            fontWeight: 600,
+            cursor: "pointer",
+          }}
+        >
+          <Plus size={14} /> Add investment
+        </button>
+      </div>
+
       {/* Charts row */}
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-4 mb-8">
         {/* Area chart */}
@@ -488,28 +511,6 @@ export default function SipSwpCalculator() {
       </div>
 
       {/* Asset cards */}
-      <div className="flex items-center justify-between mb-3">
-        <div className="serif" style={{ fontSize: 22, color: "#1C2A1E" }}>
-          Investments
-        </div>
-        <button
-          onClick={add}
-          className="flex items-center gap-1.5"
-          style={{
-            background: "#65A30D",
-            color: "#FFFFFF",
-            border: "none",
-            borderRadius: 8,
-            padding: "10px 16px",
-            fontSize: 15,
-            fontWeight: 600,
-            cursor: "pointer",
-          }}
-        >
-          <Plus size={14} /> Add investment
-        </button>
-      </div>
-
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">
         {results.map(({ a, r }, i) => {
           const preset = RISK_PRESETS[a.risk as keyof typeof RISK_PRESETS];
@@ -740,6 +741,25 @@ export default function SipSwpCalculator() {
                   <span style={{ color: "#16A34A" }}>{inrShort(r.finalValue)}</span>
                 </div>
               </div>
+
+              {/* Suggest a fund (prototype only) */}
+              <button
+                onClick={() => {}}
+                title="Prototype only — not yet functional"
+                className="w-full flex items-center justify-center gap-1.5 mt-3"
+                style={{
+                  background: "#F0FDF4",
+                  color: "#65A30D",
+                  border: "1px dashed #86EFAC",
+                  borderRadius: 8,
+                  padding: "8px 12px",
+                  fontSize: 12.5,
+                  fontWeight: 600,
+                  cursor: "pointer",
+                }}
+              >
+                <Sparkles size={13} /> Suggest a fund
+              </button>
             </div>
           );
         })}
