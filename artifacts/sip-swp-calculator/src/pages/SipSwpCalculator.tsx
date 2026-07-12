@@ -295,7 +295,7 @@ export default function SipSwpCalculator() {
           className="mono"
           style={{ fontSize: 11, letterSpacing: "0.18em", color: "#65A30D", marginTop: 6 }}
         >
-          PORTFOLIO LEDGER · {horizonYears}-YEAR HORIZON
+          PORTFOLIO LEDGER
         </div>
       </div>
 
